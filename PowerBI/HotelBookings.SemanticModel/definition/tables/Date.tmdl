@@ -1,0 +1,114 @@
+table Date
+	lineageTag: f4a4cf57-1df0-4b1a-bbdc-4fe4c482d9ef
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: bb1cad3d-efb0-43a1-bf32-e3671902b1ad
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DateKey
+		dataType: int64
+		isHidden
+		lineageTag: 0e2ab45c-edf0-4573-9908-17cbd32088db
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = User
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 53e80e68-a3b7-4a64-80ab-5e49fc623514
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	column Quarter
+		dataType: string
+		lineageTag: 6df724eb-27bf-4980-988a-28b7f4762b9d
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = User
+
+	column MonthNo
+		dataType: int64
+		isHidden
+		lineageTag: 4d485c3e-55cb-4edb-b583-b0390cdabe7c
+		summarizeBy: none
+		sourceColumn: MonthNo
+
+		annotation SummarizationSetBy = User
+
+	column Month
+		dataType: string
+		lineageTag: c289c0ac-5c65-4baa-b18f-748885c81483
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = User
+
+	column YearMonthNo
+		dataType: int64
+		isHidden
+		lineageTag: 07bf5503-5d22-4706-9c38-14e0330d01ad
+		summarizeBy: none
+		sourceColumn: YearMonthNo
+
+		annotation SummarizationSetBy = User
+
+	column 'Year Month'
+		dataType: string
+		lineageTag: 26f45e40-5706-47dc-b336-e620823af7fe
+		summarizeBy: none
+		sourceColumn: Year Month
+		sortByColumn: YearMonthNo
+
+		annotation SummarizationSetBy = User
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: 63a9d634-cb1c-4ca1-b413-b6bdff5900bb
+
+		level Year
+			lineageTag: ddb861a3-f031-47ea-b3fa-dc718ccf6ea2
+			column: Year
+
+		level Quarter
+			lineageTag: c65ba860-b59d-48bc-a4d0-92d200656514
+			column: Quarter
+
+		level Month
+			lineageTag: 47bd0b08-e995-41d6-ab4f-e05d017fed8b
+			column: Month
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    StartDate = #date(2015, 1, 1),
+				    EndDate = #date(2017, 12, 31),
+				    Dates = List.Dates(StartDate, Duration.Days(EndDate - StartDate) + 1, #duration(1, 0, 0, 0)),
+				    ToTable = Table.FromList(Dates, Splitter.SplitByNothing(), {"Date"}),
+				    Typed = Table.TransformColumnTypes(ToTable, {{"Date", type date}}),
+				    AddYear = Table.AddColumn(Typed, "Year", each Date.Year([Date]), Int64.Type),
+				    AddQuarter = Table.AddColumn(AddYear, "Quarter", each "Q" & Text.From(Date.QuarterOfYear([Date])), type text),
+				    AddMonthNo = Table.AddColumn(AddQuarter, "MonthNo", each Date.Month([Date]), Int64.Type),
+				    AddMonth = Table.AddColumn(AddMonthNo, "Month", each Date.ToText([Date], [Format = "MMM", Culture = "en-US"]), type text),
+				    AddYMNo = Table.AddColumn(AddMonth, "YearMonthNo", each [Year] * 100 + [MonthNo], Int64.Type),
+				    AddYM = Table.AddColumn(AddYMNo, "Year Month", each [Month] & " " & Text.From([Year]), type text),
+				    AddKey = Table.AddColumn(AddYM, "DateKey", each [Year] * 10000 + [MonthNo] * 100 + Date.Day([Date]), Int64.Type)
+				in
+				    AddKey
+
+	annotation PBI_ResultType = Table
+

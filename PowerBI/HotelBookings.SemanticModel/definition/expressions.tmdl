@@ -1,0 +1,30 @@
+expression DataFolder = "C:\Users\asadm\OneDrive\Desktop\DV_project\P2\P2_Stage2_Final\PowerBI_Fixed\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3209b6ab-270d-4ee7-af9b-a618f221612e
+
+	annotation PBI_ResultType = Text
+
+expression CleanBookings =
+		let
+		    MonthNames = {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"},
+		    Source = Csv.Document(File.Contents(DataFolder & "hotel_bookings.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+		    // Same cleaning as Stage 1: literal "NULL"/"NA" text becomes 0 or Unknown
+		    FixChildren = Table.ReplaceValue(Promoted, "NA", "0", Replacer.ReplaceValue, {"children"}),
+		    FixCountry = Table.ReplaceValue(FixChildren, "NULL", "Unknown", Replacer.ReplaceValue, {"country"}),
+		    FixIds = Table.ReplaceValue(FixCountry, "NULL", "0", Replacer.ReplaceValue, {"agent", "company"}),
+		    RemovedDuplicates = Table.Distinct(FixIds),
+		    Trimmed = Table.TransformColumns(RemovedDuplicates, {{"market_segment", Text.Trim, type text}, {"meal", Text.Trim, type text}}),
+		    Typed = Table.TransformColumnTypes(Trimmed, {{"is_canceled", Int64.Type}, {"lead_time", Int64.Type}, {"arrival_date_year", Int64.Type}, {"arrival_date_day_of_month", Int64.Type}, {"stays_in_weekend_nights", Int64.Type}, {"stays_in_week_nights", Int64.Type}, {"adults", Int64.Type}, {"children", Int64.Type}, {"babies", Int64.Type}, {"adr", type number}, {"total_of_special_requests", Int64.Type}}, "en-US"),
+		    AddArrival = Table.AddColumn(Typed, "Arrival Date", each #date([arrival_date_year], List.PositionOf(MonthNames, [arrival_date_month]) + 1, [arrival_date_day_of_month]), type date),
+		    // Whole-number key: avoids clock-change dates loading as 01:00 and missing the Date table
+		    AddDateKey = Table.AddColumn(AddArrival, "DateKey", each [arrival_date_year] * 10000 + (List.PositionOf(MonthNames, [arrival_date_month]) + 1) * 100 + [arrival_date_day_of_month], Int64.Type),
+		    AddNights = Table.AddColumn(AddDateKey, "Nights", each [stays_in_weekend_nights] + [stays_in_week_nights], Int64.Type),
+		    AddGuests = Table.AddColumn(AddNights, "Guests", each [adults] + [children] + [babies], Int64.Type),
+		    AddBand = Table.AddColumn(AddGuests, "LeadTimeKey", each if [lead_time] <= 7 then 1 else if [lead_time] <= 30 then 2 else if [lead_time] <= 90 then 3 else if [lead_time] <= 180 then 4 else 5, Int64.Type),
+		    AddValue = Table.AddColumn(AddBand, "Booking Value", each [adr] * [Nights], type number)
+		in
+		    AddValue
+	lineageTag: 96f95dc8-fb05-4d90-bf0c-61acfe48fd4e
+
+	annotation PBI_ResultType = Table
+

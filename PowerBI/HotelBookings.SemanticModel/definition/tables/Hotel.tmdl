@@ -1,0 +1,34 @@
+table Hotel
+	lineageTag: 6cf09f31-4751-4382-90fd-10e19c168566
+
+	column HotelKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 851ee8d4-8513-4efb-a822-938f953fc0d5
+		summarizeBy: none
+		sourceColumn: HotelKey
+
+		annotation SummarizationSetBy = User
+
+	column Hotel
+		dataType: string
+		lineageTag: 9e2e1e33-a790-4d9a-9df9-39550bd10a08
+		summarizeBy: none
+		sourceColumn: Hotel
+
+		annotation SummarizationSetBy = User
+
+	partition Hotel = m
+		mode: import
+		source =
+				let
+				    Source = Table.Distinct(Table.SelectColumns(CleanBookings, {"hotel"})),
+				    Sorted = Table.Sort(Source, {{"hotel", Order.Ascending}}),
+				    Renamed = Table.RenameColumns(Sorted, {{"hotel", "Hotel"}}),
+				    AddKey = Table.AddIndexColumn(Renamed, "HotelKey", 1, 1, Int64.Type)
+				in
+				    AddKey
+
+	annotation PBI_ResultType = Table
+

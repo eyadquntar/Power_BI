@@ -1,0 +1,261 @@
+table Bookings
+	lineageTag: 28ca3653-69e3-451b-ad12-d6050f86eb9f
+
+	measure 'Total Bookings' = COUNTROWS(Bookings)
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: b6bc29ac-fba9-4a50-a2bd-1f3a114cb48d
+
+	measure 'Canceled Bookings' = CALCULATE([Total Bookings], Bookings[Is Canceled] = 1)
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: 5c2cf4b3-1c2c-4e36-bda5-3db21e2c37af
+
+	measure 'Cancellation Rate' = DIVIDE([Canceled Bookings], [Total Bookings])
+		formatString: 0.0%
+		displayFolder: Core
+		lineageTag: 05f97931-f2c5-493a-89f9-7e944b474bc9
+
+	measure 'Average ADR' = AVERAGE(Bookings[ADR])
+		formatString: #,0.00
+		displayFolder: Core
+		lineageTag: 379fc6d2-83b7-4771-bc9f-055c888e50ec
+
+	measure 'Average Lead Time' = AVERAGE(Bookings[Lead Time Days])
+		formatString: #,0.0
+		displayFolder: Core
+		lineageTag: f6bc24f4-300a-421a-b795-74fd4ddf94e5
+
+	measure 'Average Nights' = AVERAGE(Bookings[Nights])
+		formatString: 0.0
+		displayFolder: Core
+		lineageTag: a90c9f4f-b982-4413-869c-e0373dc4a8ce
+
+	measure 'Realised Revenue' = CALCULATE(SUM(Bookings[Booking Value]), Bookings[Is Canceled] = 0)
+		formatString: #,0
+		displayFolder: Revenue
+		lineageTag: b562109b-4900-4cdc-a286-40cd5a9ecf53
+
+	measure 'Lost Revenue' = CALCULATE(SUM(Bookings[Booking Value]), Bookings[Is Canceled] = 1)
+		formatString: #,0
+		displayFolder: Revenue
+		lineageTag: cef45a05-adfd-473a-94c5-a396fd7281cf
+
+	measure 'Lost Revenue Share' = DIVIDE([Lost Revenue], [Realised Revenue] + [Lost Revenue])
+		formatString: 0.0%
+		displayFolder: Revenue
+		lineageTag: 681a495b-b00e-4def-b54a-b3e76416e3b1
+
+	measure 'Average Bookings per Month' = AVERAGEX(VALUES('Date'[Year Month]), [Total Bookings])
+		formatString: #,0
+		displayFolder: Time
+		lineageTag: 8211e491-4c26-4788-be02-96fc41d423be
+
+	measure 'Bookings Last Year' =
+			VAR LastArrival = INT(CALCULATE(MAX(Bookings[Arrival Date]), REMOVEFILTERS()))
+			RETURN
+				CALCULATE([Total Bookings], SAMEPERIODLASTYEAR('Date'[Date]), KEEPFILTERS('Date'[Date] <= EDATE(LastArrival, -12)))
+		formatString: #,0
+		displayFolder: Time
+		lineageTag: e5d2a364-35d5-4771-b181-37f5ea9c03ff
+
+	measure 'Bookings YoY %' =
+			VAR FirstArrival = INT(CALCULATE(MIN(Bookings[Arrival Date]), REMOVEFILTERS()))
+			VAR Comparable = CALCULATE([Total Bookings], KEEPFILTERS('Date'[Date] >= EDATE(FirstArrival, 12)))
+			VAR LastYear = [Bookings Last Year]
+			RETURN
+				DIVIDE(Comparable - LastYear, LastYear)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Time
+		lineageTag: b725a3b7-9e61-44b1-9e6c-ae5d1a330c86
+
+	measure 'Rate vs Overall' = [Cancellation Rate] - CALCULATE([Cancellation Rate], REMOVEFILTERS())
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Core
+		lineageTag: 816727fd-5650-4502-8e48-ba834b95b04b
+
+	measure 'Risk Colour' = SWITCH(TRUE(), ISBLANK([Cancellation Rate]), BLANK(), [Rate vs Overall] >= 0.03, "#DC3C3D", [Rate vs Overall] <= -0.03, "#257DE0", "#9C9C9C")
+		displayFolder: Formatting
+		lineageTag: 89c1c8ff-c323-4307-8704-6085fa5fb889
+
+	column BookingID
+		dataType: int64
+		isHidden
+		lineageTag: faf4823e-80e3-4eb8-97cf-92d3f1a6be53
+		summarizeBy: none
+		sourceColumn: BookingID
+
+		annotation SummarizationSetBy = User
+
+	column 'Arrival Date'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 3b783d1e-ced1-4947-9a3b-942457c5c7f9
+		summarizeBy: none
+		sourceColumn: Arrival Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DateKey
+		dataType: int64
+		isHidden
+		lineageTag: 95b3a441-4226-4fa7-89ba-cc915322b7d8
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = User
+
+	column HotelKey
+		dataType: int64
+		isHidden
+		lineageTag: d1d0364c-fe75-4b3f-9ee9-070bff341ba6
+		summarizeBy: none
+		sourceColumn: HotelKey
+
+		annotation SummarizationSetBy = User
+
+	column SegmentKey
+		dataType: int64
+		isHidden
+		lineageTag: 91a8d711-7344-4207-9994-98acc8a787d2
+		summarizeBy: none
+		sourceColumn: SegmentKey
+
+		annotation SummarizationSetBy = User
+
+	column CustomerTypeKey
+		dataType: int64
+		isHidden
+		lineageTag: 7f67cafc-1844-4b18-969f-b97e5c2ecfb3
+		summarizeBy: none
+		sourceColumn: CustomerTypeKey
+
+		annotation SummarizationSetBy = User
+
+	column LeadTimeKey
+		dataType: int64
+		isHidden
+		lineageTag: 37be77e0-b230-4652-b049-d99944e28c32
+		summarizeBy: none
+		sourceColumn: LeadTimeKey
+
+		annotation SummarizationSetBy = User
+
+	column CountryCode
+		dataType: string
+		isHidden
+		lineageTag: db958cfc-3009-4b8f-b731-a3541eb6ecb8
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = User
+
+	column 'Is Canceled'
+		dataType: int64
+		isHidden
+		lineageTag: f67244d8-7ebf-4bca-a536-37080cfe9140
+		summarizeBy: none
+		sourceColumn: is_canceled
+
+		annotation SummarizationSetBy = User
+
+	column Status
+		dataType: string
+		lineageTag: 1b56edb7-82b8-4a4f-a8d1-20abfb92c8a2
+		summarizeBy: none
+		sourceColumn: reservation_status
+
+		annotation SummarizationSetBy = User
+
+	column 'Deposit Type'
+		dataType: string
+		lineageTag: 4fea9d8f-c9c2-4381-b4bb-b1dcc0206d3e
+		summarizeBy: none
+		sourceColumn: deposit_type
+
+		annotation SummarizationSetBy = User
+
+	column Meal
+		dataType: string
+		lineageTag: 4d15d50f-c9f9-4b19-bbc7-da242a3aa21a
+		summarizeBy: none
+		sourceColumn: meal
+
+		annotation SummarizationSetBy = User
+
+	column 'Room Type'
+		dataType: string
+		lineageTag: ebfe170d-a18c-4ee3-910d-9ea177ec4ba6
+		summarizeBy: none
+		sourceColumn: reserved_room_type
+
+		annotation SummarizationSetBy = User
+
+	column 'Lead Time Days'
+		dataType: int64
+		lineageTag: ff4ee2d0-b351-4a77-bd13-16262b7cfbae
+		summarizeBy: none
+		sourceColumn: lead_time
+
+		annotation SummarizationSetBy = User
+
+	column Nights
+		dataType: int64
+		lineageTag: ca0eb2a1-2f66-4233-8be4-342bc2dde428
+		summarizeBy: none
+		sourceColumn: Nights
+
+		annotation SummarizationSetBy = User
+
+	column Guests
+		dataType: int64
+		lineageTag: 8ac93d01-8797-45c0-9c6f-fbb09def645f
+		summarizeBy: none
+		sourceColumn: Guests
+
+		annotation SummarizationSetBy = User
+
+	column 'Special Requests'
+		dataType: int64
+		lineageTag: d2a94dea-3cb7-4e73-a55f-e6f7cf07d985
+		summarizeBy: none
+		sourceColumn: total_of_special_requests
+
+		annotation SummarizationSetBy = User
+
+	column ADR
+		dataType: double
+		formatString: #,0.00
+		lineageTag: cfa8e295-561c-4670-a3d1-617c380b6e30
+		summarizeBy: none
+		sourceColumn: adr
+
+		annotation SummarizationSetBy = User
+
+	column 'Booking Value'
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9b03744a-7de6-41a9-b480-6b309c1afee5
+		summarizeBy: none
+		sourceColumn: Booking Value
+
+		annotation SummarizationSetBy = User
+
+	partition Bookings = m
+		mode: import
+		source =
+				let
+				    Source = CleanBookings,
+				    JoinHotel = Table.ExpandTableColumn(Table.NestedJoin(Source, {"hotel"}, Hotel, {"Hotel"}, "h", JoinKind.LeftOuter), "h", {"HotelKey"}),
+				    JoinSegment = Table.ExpandTableColumn(Table.NestedJoin(JoinHotel, {"market_segment"}, Segment, {"Market Segment"}, "s", JoinKind.LeftOuter), "s", {"SegmentKey"}),
+				    JoinCustomer = Table.ExpandTableColumn(Table.NestedJoin(JoinSegment, {"customer_type"}, #"Customer Type", {"Customer Type"}, "c", JoinKind.LeftOuter), "c", {"CustomerTypeKey"}),
+				    AddIndex = Table.AddIndexColumn(JoinCustomer, "BookingID", 1, 1, Int64.Type),
+				    Selected = Table.SelectColumns(AddIndex, {"BookingID", "Arrival Date", "DateKey", "HotelKey", "SegmentKey", "CustomerTypeKey", "LeadTimeKey", "country", "is_canceled", "reservation_status", "deposit_type", "meal", "reserved_room_type", "lead_time", "Nights", "Guests", "total_of_special_requests", "adr", "Booking Value"})
+				in
+				    Selected
+
+	annotation PBI_ResultType = Table
+

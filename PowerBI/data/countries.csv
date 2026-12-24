@@ -1,0 +1,179 @@
+country_code,iso3,country,region
+ABW,ABW,Aruba,Americas
+AGO,AGO,Angola,Africa
+AIA,AIA,Anguilla,Americas
+ALB,ALB,Albania,Europe
+AND,AND,Andorra,Europe
+ARE,ARE,United Arab Emirates,Asia & Middle East
+ARG,ARG,Argentina,Americas
+ARM,ARM,Armenia,Europe
+ASM,ASM,American Samoa,Oceania & Other
+ATA,ATA,Antarctica,Oceania & Other
+ATF,ATF,French Southern Territories,Oceania & Other
+AUS,AUS,Australia,Oceania & Other
+AUT,AUT,Austria,Europe
+AZE,AZE,Azerbaijan,Europe
+BDI,BDI,Burundi,Africa
+BEL,BEL,Belgium,Europe
+BEN,BEN,Benin,Africa
+BFA,BFA,Burkina Faso,Africa
+BGD,BGD,Bangladesh,Asia & Middle East
+BGR,BGR,Bulgaria,Europe
+BHR,BHR,Bahrain,Asia & Middle East
+BHS,BHS,Bahamas,Americas
+BIH,BIH,Bosnia and Herzegovina,Europe
+BLR,BLR,Belarus,Europe
+BOL,BOL,Bolivia,Americas
+BRA,BRA,Brazil,Americas
+BRB,BRB,Barbados,Americas
+BWA,BWA,Botswana,Africa
+CAF,CAF,Central African Republic,Africa
+CHE,CHE,Switzerland,Europe
+CHL,CHL,Chile,Americas
+CHN,CHN,China,Asia & Middle East
+CIV,CIV,Côte d'Ivoire,Africa
+CMR,CMR,Cameroon,Africa
+CN,CHN,China,Asia & Middle East
+COL,COL,Colombia,Americas
+COM,COM,Comoros,Africa
+CPV,CPV,Cabo Verde,Africa
+CRI,CRI,Costa Rica,Americas
+CUB,CUB,Cuba,Americas
+CYM,CYM,Cayman Islands,Americas
+CYP,CYP,Cyprus,Europe
+CZE,CZE,Czechia,Europe
+DEU,DEU,Germany,Europe
+DJI,DJI,Djibouti,Africa
+DMA,DMA,Dominica,Americas
+DNK,DNK,Denmark,Europe
+DOM,DOM,Dominican Republic,Americas
+DZA,DZA,Algeria,Africa
+ECU,ECU,Ecuador,Americas
+EGY,EGY,Egypt,Africa
+ESP,ESP,Spain,Europe
+EST,EST,Estonia,Europe
+ETH,ETH,Ethiopia,Africa
+FIN,FIN,Finland,Europe
+FJI,FJI,Fiji,Oceania & Other
+FRA,FRA,France,Europe
+FRO,FRO,Faroe Islands,Europe
+GAB,GAB,Gabon,Africa
+GBR,GBR,United Kingdom,Europe
+GEO,GEO,Georgia,Europe
+GGY,GGY,Guernsey,Europe
+GHA,GHA,Ghana,Africa
+GIB,GIB,Gibraltar,Europe
+GLP,GLP,Guadeloupe,Americas
+GNB,GNB,Guinea-Bissau,Africa
+GRC,GRC,Greece,Europe
+GTM,GTM,Guatemala,Americas
+GUY,GUY,Guyana,Americas
+HKG,HKG,Hong Kong,Asia & Middle East
+HND,HND,Honduras,Americas
+HRV,HRV,Croatia,Europe
+HUN,HUN,Hungary,Europe
+IDN,IDN,Indonesia,Asia & Middle East
+IMN,IMN,Isle of Man,Europe
+IND,IND,India,Asia & Middle East
+IRL,IRL,Ireland,Europe
+IRN,IRN,Iran,Asia & Middle East
+IRQ,IRQ,Iraq,Asia & Middle East
+ISL,ISL,Iceland,Europe
+ISR,ISR,Israel,Asia & Middle East
+ITA,ITA,Italy,Europe
+JAM,JAM,Jamaica,Americas
+JEY,JEY,Jersey,Europe
+JOR,JOR,Jordan,Asia & Middle East
+JPN,JPN,Japan,Asia & Middle East
+KAZ,KAZ,Kazakhstan,Asia & Middle East
+KEN,KEN,Kenya,Africa
+KHM,KHM,Cambodia,Asia & Middle East
+KIR,KIR,Kiribati,Oceania & Other
+KNA,KNA,Saint Kitts and Nevis,Americas
+KOR,KOR,South Korea,Asia & Middle East
+KWT,KWT,Kuwait,Asia & Middle East
+LAO,LAO,Laos,Asia & Middle East
+LBN,LBN,Lebanon,Asia & Middle East
+LBY,LBY,Libya,Africa
+LCA,LCA,Saint Lucia,Americas
+LIE,LIE,Liechtenstein,Europe
+LKA,LKA,Sri Lanka,Asia & Middle East
+LTU,LTU,Lithuania,Europe
+LUX,LUX,Luxembourg,Europe
+LVA,LVA,Latvia,Europe
+MAC,MAC,Macao,Asia & Middle East
+MAR,MAR,Morocco,Africa
+MCO,MCO,Monaco,Europe
+MDG,MDG,Madagascar,Africa
+MDV,MDV,Maldives,Asia & Middle East
+MEX,MEX,Mexico,Americas
+MKD,MKD,North Macedonia,Europe
+MLI,MLI,Mali,Africa
+MLT,MLT,Malta,Europe
+MMR,MMR,Myanmar,Asia & Middle East
+MNE,MNE,Montenegro,Europe
+MOZ,MOZ,Mozambique,Africa
+MRT,MRT,Mauritania,Africa
+MUS,MUS,Mauritius,Africa
+MWI,MWI,Malawi,Africa
+MYS,MYS,Malaysia,Asia & Middle East
+MYT,MYT,Mayotte,Africa
+NAM,NAM,Namibia,Africa
+NCL,NCL,New Caledonia,Oceania & Other
+NGA,NGA,Nigeria,Africa
+NIC,NIC,Nicaragua,Americas
+NLD,NLD,Netherlands,Europe
+NOR,NOR,Norway,Europe
+NPL,NPL,Nepal,Asia & Middle East
+NZL,NZL,New Zealand,Oceania & Other
+OMN,OMN,Oman,Asia & Middle East
+PAK,PAK,Pakistan,Asia & Middle East
+PAN,PAN,Panama,Americas
+PER,PER,Peru,Americas
+PHL,PHL,Philippines,Asia & Middle East
+PLW,PLW,Palau,Oceania & Other
+POL,POL,Poland,Europe
+PRI,PRI,Puerto Rico,Americas
+PRT,PRT,Portugal,Europe
+PRY,PRY,Paraguay,Americas
+PYF,PYF,French Polynesia,Oceania & Other
+QAT,QAT,Qatar,Asia & Middle East
+ROU,ROU,Romania,Europe
+RUS,RUS,Russia,Europe
+RWA,RWA,Rwanda,Africa
+SAU,SAU,Saudi Arabia,Asia & Middle East
+SDN,SDN,Sudan,Africa
+SEN,SEN,Senegal,Africa
+SGP,SGP,Singapore,Asia & Middle East
+SLE,SLE,Sierra Leone,Africa
+SLV,SLV,El Salvador,Americas
+SMR,SMR,San Marino,Europe
+SRB,SRB,Serbia,Europe
+STP,STP,Sao Tome and Principe,Africa
+SUR,SUR,Suriname,Americas
+SVK,SVK,Slovakia,Europe
+SVN,SVN,Slovenia,Europe
+SWE,SWE,Sweden,Europe
+SYC,SYC,Seychelles,Africa
+SYR,SYR,Syria,Asia & Middle East
+TGO,TGO,Togo,Africa
+THA,THA,Thailand,Asia & Middle East
+TJK,TJK,Tajikistan,Asia & Middle East
+TMP,TLS,Timor-Leste,Asia & Middle East
+TUN,TUN,Tunisia,Africa
+TUR,TUR,Türkiye,Europe
+TWN,TWN,Taiwan,Asia & Middle East
+TZA,TZA,Tanzania,Africa
+UGA,UGA,Uganda,Africa
+UKR,UKR,Ukraine,Europe
+UMI,UMI,United States Minor Outlying Islands,Oceania & Other
+URY,URY,Uruguay,Americas
+USA,USA,United States,Americas
+UZB,UZB,Uzbekistan,Asia & Middle East
+VEN,VEN,Venezuela,Americas
+VGB,VGB,British Virgin Islands,Americas
+VNM,VNM,Vietnam,Asia & Middle East
+ZAF,ZAF,South Africa,Africa
+ZMB,ZMB,Zambia,Africa
+ZWE,ZWE,Zimbabwe,Africa
+Unknown,,Unknown,Unknown

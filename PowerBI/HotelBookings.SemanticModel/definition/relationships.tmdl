@@ -1,0 +1,24 @@
+relationship 2cce7bd0-f9f3-4820-b48f-1c14004ae99b
+	fromColumn: Bookings.DateKey
+	toColumn: Date.DateKey
+
+relationship b87ef5ef-0a65-452b-83d8-34531add53c0
+	fromColumn: Bookings.HotelKey
+	toColumn: Hotel.HotelKey
+
+relationship d490402f-32d2-40f0-9315-2fac5257d2ca
+	fromColumn: Bookings.SegmentKey
+	toColumn: Segment.SegmentKey
+
+relationship 41d3a904-331e-4c72-9610-09353224ce03
+	fromColumn: Bookings.CustomerTypeKey
+	toColumn: 'Customer Type'.CustomerTypeKey
+
+relationship b627bcf7-7f82-457b-bf87-5823d108ab38
+	fromColumn: Bookings.LeadTimeKey
+	toColumn: 'Lead Time'.LeadTimeKey
+
+relationship 97a9c400-18fc-4ded-8272-9ec52f17ae1c
+	fromColumn: Bookings.CountryCode
+	toColumn: Country.CountryCode
+

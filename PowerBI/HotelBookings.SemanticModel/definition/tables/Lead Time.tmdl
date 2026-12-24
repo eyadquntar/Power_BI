@@ -1,0 +1,32 @@
+table 'Lead Time'
+	lineageTag: 161b9c58-e59a-4667-8425-87dc157de702
+
+	column LeadTimeKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 252b0a5f-58c9-4a79-9be3-e706ddb2f0ee
+		summarizeBy: none
+		sourceColumn: LeadTimeKey
+
+		annotation SummarizationSetBy = User
+
+	column 'Lead Time Band'
+		dataType: string
+		lineageTag: 44b35ee0-04cc-4fa5-8d64-30057c2277f7
+		summarizeBy: none
+		sourceColumn: Lead Time Band
+		sortByColumn: LeadTimeKey
+
+		annotation SummarizationSetBy = User
+
+	partition 'Lead Time' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [LeadTimeKey = Int64.Type, #"Lead Time Band" = text], {{1, "0-7 days"}, {2, "8-30 days"}, {3, "31-90 days"}, {4, "91-180 days"}, {5, "181+ days"}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,50 @@
+table Country
+	lineageTag: dbbf1d67-29ea-4a3c-8d70-253aa7143358
+
+	column CountryCode
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 845a0421-71a2-4892-bbcb-a1e41f521007
+		summarizeBy: none
+		sourceColumn: country_code
+
+		annotation SummarizationSetBy = User
+
+	column ISO3
+		dataType: string
+		isHidden
+		lineageTag: ca0c22d0-d333-4b63-a8d6-1b1ef3ff1fbe
+		summarizeBy: none
+		sourceColumn: iso3
+
+		annotation SummarizationSetBy = User
+
+	column Country
+		dataType: string
+		lineageTag: b0133642-0240-43d6-b16a-a36fc0aa63c8
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = User
+
+	column Region
+		dataType: string
+		lineageTag: 26d8c52a-8ba1-4c50-8af6-878797492e68
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = User
+
+	partition Country = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "countries.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"country_code", type text}, {"iso3", type text}, {"country", type text}, {"region", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

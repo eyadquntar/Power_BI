@@ -1,0 +1,113 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 334.2221456963257,
+            "y": 224.49773313780042
+          },
+          "nodeIndex": "Bookings",
+          "nodeLineageTag": "28ca3653-69e3-451b-ad12-d6050f86eb9f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.22582431058441,
+            "y": -50
+          },
+          "nodeIndex": "Country",
+          "nodeLineageTag": "dbbf1d67-29ea-4a3c-8d70-253aa7143358",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.44466632918648,
+            "y": 470.56206138401069
+          },
+          "nodeIndex": "Customer Type",
+          "nodeLineageTag": "5c9200b9-0327-46a1-a3f9-9ff9ec4ac2b9",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.43801138352762,
+            "y": 59.01660711586851
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "f4a4cf57-1df0-4b1a-bbdc-4fe4c482d9ef",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50.010848388280579,
+            "y": 120.37724235074018
+          },
+          "nodeIndex": "Hotel",
+          "nodeLineageTag": "6cf09f31-4751-4382-90fd-10e19c168566",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 465.52489239678965
+          },
+          "nodeIndex": "Lead Time",
+          "nodeLineageTag": "161b9c58-e59a-4667-8425-87dc157de702",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.22604988533419,
+            "y": 616.99228514529284
+          },
+          "nodeIndex": "Segment",
+          "nodeLineageTag": "68651d3c-84a1-4cdc-9538-18d49be8c5ed",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

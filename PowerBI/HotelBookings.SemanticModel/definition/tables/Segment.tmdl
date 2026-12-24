@@ -1,0 +1,34 @@
+table Segment
+	lineageTag: 68651d3c-84a1-4cdc-9538-18d49be8c5ed
+
+	column SegmentKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: e302d28b-cea2-4b98-b025-4e7c51a2791c
+		summarizeBy: none
+		sourceColumn: SegmentKey
+
+		annotation SummarizationSetBy = User
+
+	column 'Market Segment'
+		dataType: string
+		lineageTag: 39c62eba-903e-4611-99c5-95f187dc358b
+		summarizeBy: none
+		sourceColumn: Market Segment
+
+		annotation SummarizationSetBy = User
+
+	partition Segment = m
+		mode: import
+		source =
+				let
+				    Source = Table.Distinct(Table.SelectColumns(CleanBookings, {"market_segment"})),
+				    Sorted = Table.Sort(Source, {{"market_segment", Order.Ascending}}),
+				    Renamed = Table.RenameColumns(Sorted, {{"market_segment", "Market Segment"}}),
+				    AddKey = Table.AddIndexColumn(Renamed, "SegmentKey", 1, 1, Int64.Type)
+				in
+				    AddKey
+
+	annotation PBI_ResultType = Table
+
